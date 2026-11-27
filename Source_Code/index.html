@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryOS — AI Memory Reconstruction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand" href="#home">
+                <span class="brand-icon">M</span>
+                <span>
+                    <b>MemoryOS</b>
+                    <small>AI Memory Reconstruction</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#home">Home</a>
+                <a href="#import">Import</a>
+                <a href="#search">Memory</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#architecture">Process</a>
+            </nav>
+
+            <div class="top-actions">
+                <span id="status" class="status"><i></i> Checking</span>
+                <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+            </div>
+        </header>
+
+        <div id="mobileMenu" class="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#import">Import</a>
+            <a href="#search">Memory</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#architecture">Process</a>
+            <a href="/docs" target="_blank">API Docs</a>
+        </div>
+
+        <main id="home">
+            <section class="hero">
+                <div class="hero-copy">
+                    <div class="eyebrow">PERSONAL MEMORY INTELLIGENCE</div>
+                    <h1>Reconstruct your<br><span>digital memory.</span></h1>
+                    <p>
+                        Bring together your own activity exports, organize them into
+                        structured memories, and ask natural-language questions about
+                        what you did, learned, and built.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#search" class="btn btn-primary">Explore my memory <b>→</b></a>
+                        <a href="#import" class="btn btn-secondary">Add my data</a>
+                    </div>
+
+                    <div class="hero-points">
+                        <span><b>01</b> Import</span>
+                        <span><b>02</b> Retrieve</span>
+                        <span><b>03</b> Reconstruct</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Memory system visualization">
+                    <div class="visual-grid"></div>
+                    <div class="memory-node node-main">
+                        <div class="node-star">✦</div>
+                        <strong>MEMORY</strong>
+                        <small>AI RECONSTRUCTED</small>
+                    </div>
+                    <div class="orbit-line orbit-one"></div>
+                    <div class="orbit-line orbit-two"></div>
+                    <div class="orbit-dot dot-one"></div>
+                    <div class="orbit-dot dot-two"></div>
+                    <div class="mini-node mini-one">
+                        <span>YT</span>
+                        <b>Learning</b>
+                    </div>
+                    <div class="mini-node mini-two">
+                        <span>PR</span>
+                        <b>Project</b>
+                    </div>
+                    <div class="mini-node mini-three">
+                        <span>CL</span>
+                        <b>College</b>
+                    </div>
+                </div>
+            </section>
+
+            <section class="metrics">
+                <div><small>MEMORIES</small><strong id="totalMemories">—</strong><span>stored records</span></div>
+                <div><small>SOURCES</small><strong id="totalSources">—</strong><span>data sources</span></div>
+                <div><small>CATEGORIES</small><strong id="totalCategories">—</strong><span>activity groups</span></div>
+                <div class="metric-feature"><small>RETRIEVAL</small><strong>Semantic</strong><span>cosine similarity</span></div>
+            </section>
+
+            <section id="import" class="workspace-section">
+                <div class="section-label">IMPORT YOUR OWN EXPORTS</div>
+                <div class="workspace-heading">
+                    <div>
+                        <h2>Collect the pieces.<br><em>Keep the context.</em></h2>
+                    </div>
+                    <p>
+                        Select an authorized export from your device. The importer
+                        normalizes supported activity data and adds it to the same
+                        SQLite memory database used by the AI retrieval system.
+                    </p>
+                </div>
+
+                <div class="import-layout">
+                    <div class="import-card">
+                        <div class="source-tabs">
+                            <button class="source-tab active" data-source="whatsapp">
+                                <span class="source-icon wa">WA</span>
+                                <span><b>WhatsApp</b><small>.txt export</small></span>
+                            </button>
+                            <button class="source-tab" data-source="instagram">
+                                <span class="source-icon ig">IG</span>
+                                <span><b>Instagram</b><small>.json export</small></span>
+                            </button>
+                            <button class="source-tab" data-source="youtube">
+                                <span class="source-icon yt">YT</span>
+                                <span><b>YouTube</b><small>Takeout</small></span>
+                            </button>
+                            <button class="source-tab" data-source="generic">
+                                <span class="source-icon generic">+</span>
+                                <span><b>Other data</b><small>JSON / CSV</small></span>
+                            </button>
+                        </div>
+
+                        <div id="dropZone" class="drop-zone">
+                            <div class="upload-circle">↑</div>
+                            <h3 id="dropTitle">Drop your WhatsApp export</h3>
+                            <p id="dropSubtitle">or browse a .txt file from your device</p>
+
+                            <input id="fileInput" type="file" hidden>
+                            <button id="chooseBtn" class="btn btn-secondary">Choose file</button>
+
+                            <div id="selectedFile" class="selected-file hidden"></div>
+                            <button id="importBtn" class="btn btn-primary hidden">Import into memory →</button>
+                            <div id="importResult" class="import-result hidden"></div>
+                        </div>
+                    </div>
+
+                    <aside class="guide-card">
+                        <div class="section-label">HOW IT WORKS</div>
+                        <div class="guide-number">01</div>
+                        <h3 id="guideTitle">WhatsApp chat export</h3>
+                        <ol id="guideSteps">
+                            <li>Open the chat you want to remember.</li>
+                            <li>Choose More → Export chat.</li>
+                            <li>Select “Without media” for a smaller file.</li>
+                        </ol>
+                        <div class="guide-note">
+                            <b>Privacy note</b>
+                            <span>Only import content you are allowed to use. The prototype does not bypass platform security.</span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="search" class="search-section">
+                <div class="section-label">ASK YOUR MEMORY</div>
+                <div class="search-heading">
+                    <div>
+                        <h2>Ask it naturally.<br><em>Find the meaning.</em></h2>
+                        <p>
+                            Semantic retrieval searches by meaning, not only exact keywords,
+                            then Groq reconstructs the retrieved memories into a concise answer.
+                        </p>
+                    </div>
+                    <button id="reconstructBtn" class="btn btn-secondary">Reconstruct all memory</button>
+                </div>
+
+                <div class="query-box">
+                    <span>⌕</span>
+                    <input id="question" type="text" placeholder="What did I learn about searching algorithms?">
+                    <button id="askBtn" class="btn btn-primary">Ask memory →</button>
+                </div>
+
+                <div class="example-row">
+                    <button class="example">What did I learn about searching algorithms?</button>
+                    <button class="example">What Python-related learning did I do?</button>
+                    <button class="example">What did I build for my AI Memory Reconstruction project?</button>
+                    <button class="example">What DBMS activities did I complete?</button>
+                </div>
+
+                <div id="loading" class="loading hidden">Retrieving relevant memories and reconstructing your answer…</div>
+
+                <article id="answerCard" class="answer-card hidden">
+                    <div class="answer-header">
+                        <div>
+                            <div class="section-label">RECONSTRUCTED MEMORY</div>
+                            <h3>Your answer</h3>
+                        </div>
+                        <span id="sourceBadge" class="source-badge">—</span>
+                    </div>
+                    <div id="answer" class="answer-body"></div>
+                    <div id="retrieved" class="retrieved"></div>
+                </article>
+            </section>
+
+            <section id="timeline" class="timeline-section">
+                <div class="section-label">MEMORY TIMELINE</div>
+                <div class="search-heading">
+                    <div>
+                        <h2>Everything, <em>in context.</em></h2>
+                        <p>These are the structured records currently stored in SQLite.</p>
+                    </div>
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+
+                <div id="timelineList" class="timeline"></div>
+            </section>
+
+            <section id="architecture" class="process-section">
+                <div class="section-label">SYSTEM PROCESS</div>
+                <h2>From activity to <em>memory.</em></h2>
+
+                <div class="process-grid">
+                    <div class="process-card">
+                        <span>01</span>
+                        <h3>Import</h3>
+                        <p>User-authorized exports are converted into structured activity records.</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-card">
+                        <span>02</span>
+                        <h3>Store</h3>
+                        <p>SQLite stores date, time, source, activity, category, content and tags.</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-card">
+                        <span>03</span>
+                        <h3>Retrieve</h3>
+                        <p>Sentence Transformers create embeddings and cosine similarity ranks memories.</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-card">
+                        <span>04</span>
+                        <h3>Reconstruct</h3>
+                        <p>Groq turns relevant records into a natural-language memory response.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div><b>MemoryOS</b> · AI Memory Reconstruction</div>
+            <div>FastAPI · SQLite · Sentence Transformers · Groq</div>
+            <a href="/docs" target="_blank">Open API Docs ↗</a>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

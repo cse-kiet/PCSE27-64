@@ -1,0 +1,18 @@
+MEMORYOS — PRESENTATION CHECKLIST
+
+Before presenting:
+[ ] Set GROQ_API_KEY in PowerShell
+[ ] Run RUN_MEMORYOS.bat or uvicorn main:app --reload
+[ ] Open http://127.0.0.1:8000/
+[ ] Test /memory/ask from the website
+[ ] Keep /docs ready in another browser tab
+[ ] Confirm sample database is present
+[ ] Do not display the API key
+
+Suggested demo:
+1. Home
+2. Import → show Choose file
+3. Memory → "What did I learn about searching algorithms?"
+4. Timeline
+5. Process
+6. Swagger → explain FastAPI endpoint

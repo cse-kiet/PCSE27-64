@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "date": "2026-09-01",
+    "time": "09:00",
+    "source": "College",
+    "activity": "Attended lecture",
+    "category": "Education",
+    "content": "Attended a lecture on Database Management Systems.",
+    "tags": [
+      "college",
+      "DBMS"
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2026-09-01",
+    "time": "18:30",
+    "source": "YouTube",
+    "activity": "Watched video",
+    "category": "Learning",
+    "content": "Watched a tutorial about binary search and time complexity.",
+    "tags": [
+      "DSA",
+      "binary-search"
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2026-09-02",
+    "time": "10:00",
+    "source": "Notes",
+    "activity": "Practiced problems",
+    "category": "Learning",
+    "content": "Practiced binary search problems and solved 3 questions.",
+    "tags": [
+      "DSA",
+      "binary-search",
+      "practice"
+    ]
+  },
+  {
+    "id": 4,
+    "date": "2026-09-02",
+    "time": "21:00",
+    "source": "YouTube",
+    "activity": "Watched video",
+    "category": "Learning",
+    "content": "Watched binary search interview questions.",
+    "tags": [
+      "DSA",
+      "binary-search",
+      "interview"
+    ]
+  },
+  {
+    "id": 5,
+    "date": "2026-09-03",
+    "time": "14:00",
+    "source": "Project",
+    "activity": "Worked on project",
+    "category": "Development",
+    "content": "Designed the first version of the AI Memory Reconstruction pipeline.",
+    "tags": [
+      "AI",
+      "project",
+      "memory"
+    ]
+  },
+  {
+    "id": 6,
+    "date": "2026-09-04",
+    "time": "17:45",
+    "source": "Project",
+    "activity": "Developed feature",
+    "category": "Development",
+    "content": "Worked on the timeline and AI search features.",
+    "tags": [
+      "AI",
+      "project",
+      "timeline",
+      "search"
+    ]
+  },
+  {
+    "id": 7,
+    "date": "2026-09-05",
+    "time": "11:20",
+    "source": "YouTube",
+    "activity": "Watched video",
+    "category": "Learning",
+    "content": "Watched a Python API tutorial.",
+    "tags": [
+      "Python",
+      "API"
+    ]
+  },
+  {
+    "id": 8,
+    "date": "2026-09-05",
+    "time": "16:00",
+    "source": "GitHub",
+    "activity": "Viewed repository",
+    "category": "Development",
+    "content": "Explored a repository related to FastAPI development.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "GitHub"
+    ]
+  },
+  {
+    "id": 9,
+    "date": "2026-09-06",
+    "time": "09:30",
+    "source": "College",
+    "activity": "Submitted assignment",
+    "category": "Education",
+    "content": "Submitted the database management assignment.",
+    "tags": [
+      "college",
+      "DBMS",
+      "assignment"
+    ]
+  },
+  {
+    "id": 10,
+    "date": "2026-09-06",
+    "time": "20:10",
+    "source": "Notes",
+    "activity": "Weekly reflection",
+    "category": "Reflection",
+    "content": "Worked on DSA and the AI Memory Reconstruction project during the week.",
+    "tags": [
+      "reflection",
+      "DSA",
+      "AI"
+    ]
+  }
+]
